@@ -87,12 +87,21 @@ namespace SmartDeliveryManagementSystem_P01
             }
             return deliveryFee;
         }
-        public string PrintShipment()
+        public  string PrintShipment()
         {
             return $"Tracking Code: {trackingCode}\nDescription: {description}\nWeight: {weight} kg\nDelivery Fee: ${deliveryFee}\nEstimated Cost: ${EstimatedCost}\nDestination: {Destination.GetFullAddress()}";
         }
 
-
+        //Override
+        public override string ToString()
+        {
+            return $"Tracking Code: {trackingCode}\n" +
+                   $"Description: {description}\n" +
+                   $"Weight: {weight} kg\n" +
+                   $"Delivery Fee: ${deliveryFee}\n" +
+                   $"Estimated Cost: ${EstimatedCost}\n" +
+                   $"Destination: {Destination.GetFullAddress()}";
+        }
 
     }
 }
